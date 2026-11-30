@@ -204,7 +204,23 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   });
   assert.ok(graphSizing.panelWidth>graphSizing.exerciseWidth,'CH receives the larger workspace column');
   assert.ok(Math.abs(graphSizing.ratio-graphSizing.expectedRatio)<0.02,'CH preserves original viewBox proportions');
+  // Forced-color emulation must not erase harmonic node types or their names.
+  await page.emulateMedia({forcedColors:'active'});
+  const paints=await page.evaluate(()=>{
+    const svg=document.querySelector('#ch-graph svg');
+    const sun=svg.querySelector('.sun .node-disc');
+    const planet=svg.querySelector('.planet .node-disc');
+    const text=svg.querySelector('.sun .node-chord');
+    return {adjust:getComputedStyle(svg).forcedColorAdjust,
+      sun:getComputedStyle(sun).fill,planet:getComputedStyle(planet).fill,
+      text:getComputedStyle(text).fill,content:text.textContent.trim()};
+  });
+  assert.equal(paints.adjust,'none');
+  assert.notEqual(paints.sun,paints.planet,'sun and planets must retain separate colors');
+  assert.notEqual(paints.sun,paints.text,'node lettering must contrast with the disc');
+  assert.ok(paints.content,'harmonic node must have a visible label');
+  await page.emulateMedia({forcedColors:'none'});
   assert.equal(await page.locator('.brand').textContent(),'Asymptopia Software');
-  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.5/);
+  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.6/);
   assert.deepEqual(errors,[]);
 });
