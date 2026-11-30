@@ -154,11 +154,6 @@
 .journey-workspace .phrases .chord{display:flex;min-height:49px;min-width:64px;visibility:visible}
 @media(max-width:820px){.journey-workspace .ch-pane{min-height:0}.journey-workspace .ch-graph{height:auto;min-height:0}}
 
-/* Preserve the SVG's semantic color and text palette if the browser enables
-   forced colors: without this, system colors can flatten all node discs and
-   their labels to an identical gray, hiding the harmonic information. */
-.ch-graph svg{forced-color-adjust:none}
-
 /* CH shares the exercise Notation state: chord, numeral, or both. */
 .ch-graph .node-numeral{font:600 11px ui-monospace,monospace;fill:#c2dccc;text-anchor:middle;pointer-events:none}
 .ch-graph .sun .node-numeral{font-size:14px}
