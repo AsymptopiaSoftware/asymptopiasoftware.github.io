@@ -2,6 +2,10 @@
 
 Newest first. Earlier command-line milestones are reconstructed from our development discussions; they are not a verified release-tag history.
 
+## 2026-11-29 — Web 0.1.6: protect Cosmic Harmony labels and palette
+- Keep Cosmic Harmony SVG node colors and text legible when the browser requests forced-color rendering; avoid uniform gray discs and invisible lettering.
+- Scope the protection to the CH SVG, preserving the rest of the browser's accessibility styles, the existing geometry, notation, MIDI recognition, and exercises.
+
 ## 2026-11-27 — Web 0.1.5: original M25 proportions at natural SVG scale
 - Compare directly with d3SightReadingTrainer Cosmic Harmony M25: Music Buddy already uses its sun, planet, and moon radii and coordinates, so leave those original geometry definitions unchanged.
 - Give Cosmic Harmony a larger share of the existing workspace and size the SVG naturally from its original viewBox instead of imposing a fixed height that letterboxes the drawing.
