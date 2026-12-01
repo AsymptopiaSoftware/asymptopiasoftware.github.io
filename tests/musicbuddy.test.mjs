@@ -57,6 +57,21 @@ test('CH graph modes preserve the original major/minor/blues node grammars',()=>
   assert.equal(cosmic.cosmicExactMatches(minor,'Fm7').length,0);
 });
 
+test('CH matches equivalent fully diminished sevenths without conflating other chords',()=>{
+  const blues=cosmic.cosmicNodes('C','blues');
+  const target=cosmic.cosmicExactMatches(blues,'Abdim7');
+  assert.ok(target.some(n=>n.id==='VI:vii'),'blues graph contains A-flat diminished');
+  for(const name of ['Ddim7','Fdim7','Abdim7','Bdim7']){
+    assert.deepEqual(cosmic.cosmicExactMatches(blues,name).map(n=>n.id),
+      cosmic.cosmicExactMatches(blues,'Abdim7').map(n=>n.id),
+      name+' should highlight the same diminished pitch collection');
+  }
+  assert.ok(!cosmic.cosmicExactMatches(blues,'Gbdim7').some(n=>n.id==='VI:vii'),
+    'different diminished pitch collection must not match');
+  assert.deepEqual(cosmic.cosmicExactMatches(blues,'C7').map(n=>n.id),['sun'],
+    'ordinary dominant chord matching remains unchanged');
+});
+
 test('all journeys have precise CH contexts in all keys and phrase boundaries',()=>{
   const graphContext = new Function(source.replace(/^import .*\n/m,'').replace(/\binit\(\);\s*$/,'') +
     '\nreturn {state,JOURNEYS,sequence,graphContext};')();
