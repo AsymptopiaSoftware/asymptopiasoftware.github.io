@@ -2,6 +2,11 @@
 
 Newest first. Earlier command-line milestones are reconstructed from our development discussions; they are not a verified release-tag history.
 
+## 2026-12-01 — Web 0.1.6: diminished-seventh CH pitch equivalence
+- Highlight Cosmic Harmony nodes for fully diminished seventh chords by equivalent pitch-class sets (four stacked minor thirds), rather than requiring the chord root spelling to match.
+- D°7 played as D–F–A♭–B now matches the A♭°7 moon in C blues; other chord qualities continue using exact root/quality matching.
+- Leave MIDI recognition, displayed You chord spelling, geometry, and journey controls unchanged.
+
 ## 2026-11-27 — Web 0.1.5: original M25 proportions at natural SVG scale
 - Compare directly with d3SightReadingTrainer Cosmic Harmony M25: Music Buddy already uses its sun, planet, and moon radii and coordinates, so leave those original geometry definitions unchanged.
 - Give Cosmic Harmony a larger share of the existing workspace and size the SVG naturally from its original viewBox instead of imposing a fixed height that letterboxes the drawing.
