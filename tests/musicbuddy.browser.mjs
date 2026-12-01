@@ -157,6 +157,19 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Blues · C'));
   assert.equal(await page.locator('.ch-node').count(),20);
   assert.ok(await page.locator('.expected-ring').count()>0);
+  // Four stacked minor thirds: played D°7 has the same pitch classes as
+  // the A♭°7 moon, despite the MIDI recognizer choosing the D spelling.
+  await page.evaluate(()=>{
+    for(const note of [62,65,68,71])
+      window.__fakeMidiInput.onmidimessage({data:[0x90,note,100]});
+  });
+  await page.waitForFunction(()=>
+    document.querySelector('.ch-node[data-node-id="VI:vii"] .played-ring'));
+  assert.match(await page.locator('#played-name').textContent(),/D°7/);
+  await page.evaluate(()=>{
+    for(const note of [62,65,68,71])
+      window.__fakeMidiInput.onmidimessage({data:[0x80,note,0]});
+  });
   await page.selectOption('#journey','home');
   await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Major · Db'));
   assert.equal(await page.locator('.ch-node').count(),25);
