@@ -112,7 +112,15 @@ function matchNodes(nodes,chord){
   if(!chord)return [];
   const m=/^([A-G](?:#|b)?)(maj7|m7b5|dim7|m7|m|7)?$/.exec(chord);
   if(!m)return [];
-  return nodes.filter(n=>n.root===PC[m[1]]&&n.quality===(m[2]||""));
+  const root=PC[m[1]],quality=m[2]||"";
+  return nodes.filter(n=>{
+    if(n.quality!==quality)return false;
+    // Four stacked minor thirds repeat every 12 semitones. A fully
+    // diminished seventh has identical pitch classes from roots 3, 6,
+    // or 9 semitones apart (e.g. D°7 and A♭°7).
+    if(quality==="dim7")return (n.root-root+12)%3===0;
+    return n.root===root;
+  });
 }
 // An ordered journey path is a harmonic fingerprint, not a claim that every
 // progression is one of the original graph's allowed exploration moves.
