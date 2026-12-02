@@ -2,6 +2,12 @@
 
 Newest first. Earlier command-line milestones are reconstructed from our development discussions; they are not a verified release-tag history.
 
+## 2026-12-01 — Web 0.1.8: compact You note list and shorter spoken A
+- Remove the empty recognized-chord dash ahead of the You note list.
+- Tighten each of the five reserved note slots, with no added cell padding; preserve the fixed display width as notes arrive.
+- Speak A as a note name without saying “the letter”; separate it from the chord quality with a short pause.
+- Keep MIDI chord matching, key selection, and Cosmic Harmony unchanged.
+
 ## 2026-12-01 — Web 0.1.7: stable You-played display and spoken A
 - Reserve five fixed-width note slots in the You-played line; fill slots 1–5 in pitch order as MIDI notes are held, leaving unused positions blank.
 - Keep the full held-note list available to assistive technology and in the tooltip when more than five notes are held; MIDI recognition still uses all notes.
