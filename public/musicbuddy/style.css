@@ -161,4 +161,6 @@
 /* Five permanent note positions prevent the You display moving while playing. */
 .hero #played-name{display:inline-block;min-width:5ch;text-align:left}
 .hero #played-notes{display:inline-flex;vertical-align:baseline;align-items:baseline;white-space:nowrap}
-.hero #played-notes .played-note-slot{display:inline-block;flex:0 0 3.5ch;width:3.5ch;text-align:center;white-space:nowrap}
+.hero #played-notes .played-note-slot{display:inline-block;flex:0 0 2.7ch;width:2.7ch;text-align:left;white-space:nowrap;padding:0;margin:0}
+.hero #played-notes{gap:0;padding:0;margin:0}
+.hero #played-name:empty{visibility:hidden}
