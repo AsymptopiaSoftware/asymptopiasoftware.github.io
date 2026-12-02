@@ -2,6 +2,12 @@
 
 Newest first. Earlier command-line milestones are reconstructed from our development discussions; they are not a verified release-tag history.
 
+## 2026-12-01 — Web 0.1.7: stable You-played display and spoken A
+- Reserve five fixed-width note slots in the You-played line; fill slots 1–5 in pitch order as MIDI notes are held, leaving unused positions blank.
+- Keep the full held-note list available to assistive technology and in the tooltip when more than five notes are held; MIDI recognition still uses all notes.
+- Reserve space for the recognized chord name so the Ex/You line doesn't shift as the played chord changes.
+- Replace the ambiguous spoken "ay" with an explicit letter-A phrase for spoken chord prompts, without changing the displayed note names.
+ 
 ## 2026-12-01 — Web 0.1.6: diminished-seventh CH pitch equivalence
 - Highlight Cosmic Harmony nodes for fully diminished seventh chords by equivalent pitch-class sets (four stacked minor thirds), rather than requiring the chord root spelling to match.
 - D°7 played as D–F–A♭–B now matches the A♭°7 moon in C blues; other chord qualities continue using exact root/quality matching.
