@@ -126,6 +126,13 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   // Five notes occupy stable positions before and after keyboard input.
   assert.equal(await page.locator('#played-notes .played-note-slot').count(),5);
   const emptyPlayedWidth=await page.locator('#played-notes').evaluate(el=>el.getBoundingClientRect().width);
+  assert.equal(await page.locator('#played-name').textContent(),'');
+  const slotLayout=await page.locator('#played-notes .played-note-slot').first().evaluate(el=>({
+    width:el.getBoundingClientRect().width,padding:getComputedStyle(el).padding,
+    textAlign:getComputedStyle(el).textAlign
+  }));
+  assert.equal(slotLayout.padding,'0px');
+  assert.equal(slotLayout.textAlign,'left');
   await page.locator('#scan').click();
   await page.waitForFunction(() => document.querySelector('#midi-status').textContent.includes('Test MIDI'));
   await page.locator('#start').click();
@@ -230,6 +237,6 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   assert.ok(graphSizing.panelWidth>graphSizing.exerciseWidth,'CH receives the larger workspace column');
   assert.ok(Math.abs(graphSizing.ratio-graphSizing.expectedRatio)<0.02,'CH preserves original viewBox proportions');
   assert.equal(await page.locator('.brand').textContent(),'Asymptopia Software');
-  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.7/);
+  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.8/);
   assert.deepEqual(errors,[]);
 });
