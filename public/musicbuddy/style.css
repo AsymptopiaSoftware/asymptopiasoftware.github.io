@@ -157,3 +157,8 @@
 /* CH shares the exercise Notation state: chord, numeral, or both. */
 .ch-graph .node-numeral{font:600 11px ui-monospace,monospace;fill:#c2dccc;text-anchor:middle;pointer-events:none}
 .ch-graph .sun .node-numeral{font-size:14px}
+
+/* Five permanent note positions prevent the You display moving while playing. */
+.hero #played-name{display:inline-block;min-width:5ch;text-align:left}
+.hero #played-notes{display:inline-flex;vertical-align:baseline;align-items:baseline;white-space:nowrap}
+.hero #played-notes .played-note-slot{display:inline-block;flex:0 0 3.5ch;width:3.5ch;text-align:center;white-space:nowrap}
