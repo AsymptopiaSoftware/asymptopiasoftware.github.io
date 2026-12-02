@@ -204,7 +204,7 @@ function render() {
   const expected=chords[state.index],guess=[...state.held].sort((a,b)=>a-b);
   $("expected-name").textContent=displayChord(expected);
   $("expected-notes").textContent=names(bestVoicing(expected,state.lastVoicing));
-  $("played-name").textContent=guess.length?identify(guess):"—";
+  $("played-name").textContent=guess.length?identify(guess):"";
   showPlayedNotes(guess);
   const context=graphContext();
   $("ch-context").textContent=context.mode[0].toUpperCase()+context.mode.slice(1)+" · "+context.key;
@@ -252,9 +252,9 @@ function clearPreview(index){
 function speak(chord) {
   if(!("speechSynthesis" in window)){setStatus("Speech synthesis unavailable; visual prompts still work.");return;}
   const {root,quality}=split(chord);
-  // The literal "ay" can be pronounced like "eye" by some system voices.
-  // Say the musical pitch name explicitly, so A is a long-A letter name.
-  const letter=root[0]==="A"?"the letter A,":root[0];
+  // Pause after the standalone pitch letter A to discourage reading it as an article.
+  // Do not speak an explanatory prefix such as "the letter".
+  const letter=root[0]==="A"?"A,":root[0];
   const accidental=root.slice(1)==="b"?" flat":root.slice(1)==="#"?" sharp":"";
   const qualitySpeech={"":" major",m:" minor","7":" seven",maj7:" major seven",m7:" minor seven",m7b5:" half diminished seven",dim7:" diminished seven"}[quality];
   const utterance=new SpeechSynthesisUtterance(letter+accidental+qualitySpeech);
