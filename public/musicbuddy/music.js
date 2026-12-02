@@ -104,6 +104,26 @@ const sameSet = (a,b) => a.length===b.length && a.every((n,i)=>n===b[i]);
 const heldPitches = () => [...new Set([...state.held].map(n=>n%12))].sort((a,b)=>a-b);
 const noteName = n => (SHARP_KEYS.has(state.key)?SHARPS:FLATS)[n%12].replace("b","♭").replace("#","♯");
 const names = values => "["+values.map(n=>noteName(n)+(state.octaves?String(Math.floor(n/12)-1):"")).join(" ")+"]";
+const playedNoteSlots=5;
+function showPlayedNotes(notes) {
+  const host=$("played-notes");
+  const fragment=document.createDocumentFragment();
+  fragment.append(document.createTextNode("["));
+  for(let i=0;i<playedNoteSlots;i++){
+    const slot=document.createElement("span");
+    slot.className="played-note-slot";
+    slot.textContent=i<notes.length
+      ?noteName(notes[i])+(state.octaves?String(Math.floor(notes[i]/12)-1):"")
+      :"";
+    fragment.append(slot);
+  }
+  fragment.append(document.createTextNode("]"));
+  host.replaceChildren(fragment);
+  const excess=notes.length-playedNoteSlots;
+  host.title=excess>0?names(notes):"";
+  host.setAttribute("aria-label",names(notes));
+}
+
 function bestVoicing(chord, prev) {
   const pcs=pitches(chord), count=pcs.length;
   // Fit a close-position voicing in different inversions near the previous hand.
@@ -185,7 +205,7 @@ function render() {
   $("expected-name").textContent=displayChord(expected);
   $("expected-notes").textContent=names(bestVoicing(expected,state.lastVoicing));
   $("played-name").textContent=guess.length?identify(guess):"—";
-  $("played-notes").textContent=names(guess);
+  showPlayedNotes(guess);
   const context=graphContext();
   $("ch-context").textContent=context.mode[0].toUpperCase()+context.mode.slice(1)+" · "+context.key;
   renderCosmic({container:$("ch-graph"),status:$("ch-map-status"),key:context.key,
@@ -232,7 +252,9 @@ function clearPreview(index){
 function speak(chord) {
   if(!("speechSynthesis" in window)){setStatus("Speech synthesis unavailable; visual prompts still work.");return;}
   const {root,quality}=split(chord);
-  const letter=root[0]==="A"?"ay":root[0];
+  // The literal "ay" can be pronounced like "eye" by some system voices.
+  // Say the musical pitch name explicitly, so A is a long-A letter name.
+  const letter=root[0]==="A"?"the letter A,":root[0];
   const accidental=root.slice(1)==="b"?" flat":root.slice(1)==="#"?" sharp":"";
   const qualitySpeech={"":" major",m:" minor","7":" seven",maj7:" major seven",m7:" minor seven",m7b5:" half diminished seven",dim7:" diminished seven"}[quality];
   const utterance=new SpeechSynthesisUtterance(letter+accidental+qualitySpeech);
