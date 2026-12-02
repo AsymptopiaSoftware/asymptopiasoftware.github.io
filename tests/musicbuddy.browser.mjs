@@ -123,6 +123,9 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   await page.locator('.panel-head').hover();
   assert.ok(await page.locator('.expected-ring').count()>0, 'C major tonic should have a mapped target');
   assert.equal(await page.locator('.played-ring').count(),0);
+  // Five notes occupy stable positions before and after keyboard input.
+  assert.equal(await page.locator('#played-notes .played-note-slot').count(),5);
+  const emptyPlayedWidth=await page.locator('#played-notes').evaluate(el=>el.getBoundingClientRect().width);
   await page.locator('#scan').click();
   await page.waitForFunction(() => document.querySelector('#midi-status').textContent.includes('Test MIDI'));
   await page.locator('#start').click();
@@ -135,6 +138,15 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
       window.__fakeMidiInput.onmidimessage({data:[0x90,note,100]});
   });
   await page.waitForFunction(() => document.querySelectorAll('.played-ring').length>0);
+  const filledPlayed=await page.locator('#played-notes').evaluate(el=>({
+    width:el.getBoundingClientRect().width,
+    notes:[...el.querySelectorAll('.played-note-slot')].map(span=>span.textContent)
+  }));
+  assert.ok(Math.abs(filledPlayed.width-emptyPlayedWidth)<1,
+    'five-slot MIDI note display must not change width while playing');
+  assert.deepEqual(filledPlayed.notes.slice(0,4),['D','F','A','C']);
+  assert.equal(filledPlayed.notes[4],'');
+
   assert.match(await page.locator('#played-name').textContent(),/D-7/);
   assert.match(await page.locator('#expected-name').textContent(),/CM7/);
   assert.equal(await page.locator('.chord.active[data-step="0"]').count(),1);
@@ -218,6 +230,6 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   assert.ok(graphSizing.panelWidth>graphSizing.exerciseWidth,'CH receives the larger workspace column');
   assert.ok(Math.abs(graphSizing.ratio-graphSizing.expectedRatio)<0.02,'CH preserves original viewBox proportions');
   assert.equal(await page.locator('.brand').textContent(),'Asymptopia Software');
-  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.6/);
+  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.7/);
   assert.deepEqual(errors,[]);
 });
