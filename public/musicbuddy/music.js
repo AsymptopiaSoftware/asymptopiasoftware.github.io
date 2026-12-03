@@ -182,7 +182,14 @@ function render() {
   for(const [count,label,description] of j.phrases){
     const box=document.createElement("div");box.className="phrase"+(state.index>=start&&state.index<start+count?" current":"");
     const left=document.createElement("div"),heading=document.createElement("div");
-    heading.className="phrase-label";heading.textContent=label;left.append(heading);
+    heading.className="phrase-label";
+    // Chromatic phrase names denote temporary tonal centers, not fixed keys.
+    // Use the same transposed context as the CH graph for this phrase.
+    if(state.journey==="chromatic"){
+      const context=graphContext(start);
+      heading.textContent=context.key.replace("b","♭")+" "+context.mode;
+    }else heading.textContent=label;
+    left.append(heading);
     const cells=document.createElement("div");cells.className="chords";
     for(let i=start;i<start+count;i++){
       const cell=document.createElement("div");cell.className="chord"+(i===state.index?" active":"");
