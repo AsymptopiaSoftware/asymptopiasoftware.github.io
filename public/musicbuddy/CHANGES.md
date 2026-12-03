@@ -2,6 +2,10 @@
 
 Newest first. Earlier command-line milestones are reconstructed from our development discussions; they are not a verified release-tag history.
 
+## 2026-12-03 — Web 0.1.10: ensure updated Chromatic labels load
+- Add versioned URLs to Music Buddy's JavaScript and stylesheet so a cached prior build cannot run alongside new HTML after a release.
+- Preserve the 0.1.9 Chromatic heading transposition and all musical behavior unchanged.
+
 ## 2026-12-03 — Web 0.1.9: transposed Chromatic phrase headings
 - Generate the Chromatic journey's temporary major/minor tonal-center headings from its shared key and Cosmic Harmony phrase context.
 - Example: selecting G changes C major → G major, B♭ major → F major, and so forth.
