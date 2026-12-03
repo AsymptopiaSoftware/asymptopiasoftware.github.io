@@ -242,7 +242,9 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   });
   assert.ok(graphSizing.panelWidth>graphSizing.exerciseWidth,'CH receives the larger workspace column');
   assert.ok(Math.abs(graphSizing.ratio-graphSizing.expectedRatio)<0.02,'CH preserves original viewBox proportions');
+  assert.match(await page.locator('script[src*="music.js"]').getAttribute('src'),/music\.js\?v=0\.1\.10$/);
+  assert.match(await page.locator('link[href*="style.css"]').getAttribute('href'),/style\.css\?v=0\.1\.10$/);
   assert.equal(await page.locator('.brand').textContent(),'Asymptopia Software');
-  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.9/);
+  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.10/);
   assert.deepEqual(errors,[]);
 });
