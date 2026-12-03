@@ -195,6 +195,12 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   await page.selectOption('#journey','chromatic');
   await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Major · C'));
   assert.equal(await page.locator('.ch-journey-arrow').count(),2);
+  // Chromatic headings track temporary tonal centers when the global key moves.
+  await page.locator('#key-trigger').click();
+  await page.locator('#key-menu .key-option[data-key="G"]').click();
+  assert.deepEqual(await page.locator('.phrase-label').allTextContents(),
+    ['G major','F major','E♭ major','D♭ major','C minor','B♭ major']);
+  assert.match(await page.locator('#ch-context').textContent(),/Major · G/);
   await page.selectOption('#journey','tritone');
   await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Major · C'));
   assert.equal(await page.locator('.ch-journey-arrow').count(),2);
@@ -237,6 +243,6 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   assert.ok(graphSizing.panelWidth>graphSizing.exerciseWidth,'CH receives the larger workspace column');
   assert.ok(Math.abs(graphSizing.ratio-graphSizing.expectedRatio)<0.02,'CH preserves original viewBox proportions');
   assert.equal(await page.locator('.brand').textContent(),'Asymptopia Software');
-  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.8/);
+  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.9/);
   assert.deepEqual(errors,[]);
 });
