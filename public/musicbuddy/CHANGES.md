@@ -2,6 +2,11 @@
 
 Newest first. Earlier command-line milestones are reconstructed from our development discussions; they are not a verified release-tag history.
 
+## 2026-12-03 — Web 0.1.9: transposed Chromatic phrase headings
+- Generate the Chromatic journey's temporary major/minor tonal-center headings from its shared key and Cosmic Harmony phrase context.
+- Example: selecting G changes C major → G major, B♭ major → F major, and so forth.
+- Leave chord sequences, MIDI recognition, and Cosmic Harmony mapping unchanged.
+
 ## 2026-12-01 — Web 0.1.8: compact You note list and shorter spoken A
 - Remove the empty recognized-chord dash ahead of the You note list.
 - Tighten each of the five reserved note slots, with no added cell padding; preserve the fixed display width as notes arrive.
