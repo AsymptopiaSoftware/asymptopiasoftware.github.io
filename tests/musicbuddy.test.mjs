@@ -47,14 +47,27 @@ test('CH graph modes preserve the original major/minor/blues node grammars',()=>
   assert.equal(minor.length,22);
   assert.equal(blues.length,20);
   assert.equal(major[0].quality,'maj7');
-  assert.equal(minor[0].quality,'m');
+  assert.equal(minor[0].quality,'m7');
   assert.equal(blues[0].quality,'7');
   assert.equal(minor.find(n=>n.id==='ii').quality,'m7b5');
   assert.deepEqual(cosmic.cosmicExactMatches(blues,'C7').map(n=>n.id),['sun']);
   assert.deepEqual(cosmic.cosmicExactMatches(blues,'F7').map(n=>n.id),['IV']);
   assert.deepEqual(cosmic.cosmicExactMatches(blues,'G7').map(n=>n.id),['V']);
-  // Minor Fm7 is intentionally not the original graph's Fm tonic triad.
-  assert.equal(cosmic.cosmicExactMatches(minor,'Fm7').length,0);
+  assert.deepEqual(cosmic.cosmicExactMatches(minor,'Fm7').map(n=>n.id),['sun']);
+});
+
+test('Chromatic minor cadence maps iiø7, V7, and i7 in all 12 keys',()=>{
+  const keys=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+  const roots=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+  const pc={C:0,Db:1,D:2,Eb:3,E:4,F:5,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11};
+  for(const key of keys){
+    const graph=cosmic.cosmicNodes(key,'minor');
+    for(const [offset,quality,id] of [[2,'m7b5','ii'],[7,'7','V'],[0,'m7','sun']]){
+      const chord=roots[(pc[key]+offset)%12]+quality;
+      assert.ok(cosmic.cosmicExactMatches(graph,chord).some(n=>n.id===id),
+        key+' minor: missing '+chord+' ('+id+')');
+    }
+  }
 });
 
 test('CH matches equivalent fully diminished sevenths without conflating other chords',()=>{
