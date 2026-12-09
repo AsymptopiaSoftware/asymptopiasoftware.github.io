@@ -1,4 +1,4 @@
-import { renderCosmic, previewCosmicChord } from './ch-graph.js?v=0.1.11';
+import { renderCosmic, previewCosmicChord } from './ch-graph.js';
 // Music Buddy Web 0.1 — browser-only MIDI, voice prompts, and chord journeys.
 // This deliberately does not depend on d3SRT, a Python server, or an AI service.
 const PC = {C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11,Cb:11};
@@ -213,7 +213,13 @@ function render() {
   $("expected-notes").textContent=names(bestVoicing(expected,state.lastVoicing));
   $("played-name").textContent=guess.length?identify(guess):"";
   showPlayedNotes(guess);
-  renderGraph(chords,guess);
+  const context=graphContext();
+  $("ch-context").textContent=context.mode[0].toUpperCase()+context.mode.slice(1)+" · "+context.key;
+  renderCosmic({container:$("ch-graph"),status:$("ch-map-status"),key:context.key,
+    mode:context.mode,target:expected,played:recognizeChord(guess),
+    sequence:chords.slice(context.start,context.end),
+    index:state.index-context.start,showArrows:state.arrows,notation:state.notation,
+    preview:state.hoverIndex===null?null:chords[state.hoverIndex]});
   const startButton=$("start");
   const action=state.running?"Pause":"Start / Hear chord";
   startButton.title=action;
@@ -239,36 +245,16 @@ function render() {
   updateKeyTrigger();
   saveSession();
 }
-// A journey can change tonal centers. Preview the hovered phrase using
-// its own CH grammar, without changing the active exercise or MIDI state.
-function renderGraph(chords=sequence(),guess=[...state.held].sort((a,b)=>a-b)){
-  const step=state.hoverIndex===null?state.index:state.hoverIndex;
-  const context=graphContext(step);
-  const previewingOtherPhrase=state.hoverIndex!==null &&
-    graphContext(state.index).start!==context.start;
-  $("ch-context").textContent=(previewingOtherPhrase?"Preview · ":"")+
-    context.mode[0].toUpperCase()+context.mode.slice(1)+" · "+context.key;
-  renderCosmic({container:$("ch-graph"),status:$("ch-map-status"),key:context.key,
-    mode:context.mode,target:chords[state.index],played:recognizeChord(guess),
-    sequence:chords.slice(context.start,context.end),
-    index:step-context.start,showArrows:state.arrows,notation:state.notation,
-    preview:state.hoverIndex===null?null:chords[state.hoverIndex]});
-}
 function setPreview(index,chord){
   state.hoverIndex=index;
-  const current=graphContext(state.index),hovered=graphContext(index);
-  if(current.start!==hovered.start)renderGraph();
-  else previewCosmicChord($("ch-graph"),current.key,chord,current.mode);
+  const context=graphContext();
+  previewCosmicChord($("ch-graph"),context.key,chord,context.mode);
 }
 function clearPreview(index){
   if(state.hoverIndex!==index)return;
-  const wasOtherPhrase=graphContext(state.index).start!==graphContext(index).start;
   state.hoverIndex=null;
-  if(wasOtherPhrase)renderGraph();
-  else{
-    const context=graphContext();
-    previewCosmicChord($("ch-graph"),context.key,null,context.mode);
-  }
+  const context=graphContext();
+  previewCosmicChord($("ch-graph"),context.key,null,context.mode);
 }
 function speak(chord) {
   if(!("speechSynthesis" in window)){setStatus("Speech synthesis unavailable; visual prompts still work.");return;}
