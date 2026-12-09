@@ -2,6 +2,11 @@
 
 Newest first. Earlier command-line milestones are reconstructed from our development discussions; they are not a verified release-tag history.
 
+## 2026-12-09 — Web 0.1.11: Chromatic cross-phrase graph previews and minor i7
+- Hovering or focusing a chord in another tonal-center phrase now temporarily shows that phrase's CH graph, so its iiø7 chord appears on the proper minor-key planet; leaving restores the active phrase without changing the exercise step.
+- Represent the jazz-minor tonic as i7 (e.g. Cm7) rather than a minor triad, to match the actual journey chords.
+- Preserve the five-planet layout, moon relationships, MIDI practice, and existing key selection; version the module URL to refresh cached graph code.
+
 ## 2026-12-03 — Web 0.1.10: ensure updated Chromatic labels load
 - Add versioned URLs to Music Buddy's JavaScript and stylesheet so a cached prior build cannot run alongside new HTML after a release.
 - Preserve the 0.1.9 Chromatic heading transposition and all musical behavior unchanged.
