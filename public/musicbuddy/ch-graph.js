@@ -7,11 +7,11 @@ const CHROMATIC=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"]
 const SHARP=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
 const PC={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
 // These three harmonic grammars mirror Cosmic Harmony M25, not a generalized
-// chord graph. Minor's sun is deliberately m (triad), blues' sun is I7.
+// chord graph. Minor's sun is i7 for the jazz-minor exercise, blues' sun is I7.
 const MAJOR=[["ii",2,"m7"],["iii",4,"m7"],["IV",5,"maj7"],["V",7,"7"],["vi",9,"m7"]];
 const MINOR=[["ii",2,"m7b5"],["III",3,"maj7"],["iv",5,"m7"],["V",7,"7"],["VI",8,"maj7"]];
 const BLUES=[["ii",2,"m7"],["IV",5,"7"],["V",7,"7"],["VI",9,"7"],["sharpIV",6,"dim7"]];
-const MODES={major:{quality:"maj7",planets:MAJOR},minor:{quality:"m",planets:MINOR},blues:{quality:"7",planets:BLUES}};
+const MODES={major:{quality:"maj7",planets:MAJOR},minor:{quality:"m7",planets:MINOR},blues:{quality:"7",planets:BLUES}};
 const BLUES_SLOTS={ii:[300,210],IV:[760,205],V:[820,570],VI:[500,710],sharpIV:[225,600]};
 const BLUES_MOONS=[
   ["ii:ii","ii","ii","outer",4,"m7b5",115,100,"iiø of ii"],
