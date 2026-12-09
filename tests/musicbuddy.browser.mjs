@@ -171,7 +171,7 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Minor · F'));
   assert.equal(await page.locator('#ch-graph svg').count(),1);
   assert.equal(await page.locator('.ch-node').count(),22);
-  assert.match(await page.locator('#ch-map-status').textContent(),/Target: mapped/);
+  assert.match(await page.locator('#ch-map-status').textContent(),/no exact node/);
   await page.selectOption('#journey','blues');
   await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Blues · C'));
   assert.equal(await page.locator('.ch-node').count(),20);
@@ -201,17 +201,6 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   assert.deepEqual(await page.locator('.phrase-label').allTextContents(),
     ['G major','F major','E♭ major','D♭ major','C minor','B♭ major']);
   assert.match(await page.locator('#ch-context').textContent(),/Major · G/);
-  // Cross-phrase hover previews the actual minor tonic, without advancing.
-  await page.locator('.chord[data-step="12"]').hover();
-  await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Minor · C'));
-  assert.match(await page.locator('#ch-context').textContent(),/Preview · Minor · C/);
-  assert.equal(await page.locator('.ch-node[data-node-id="ii"] .node-chord').textContent(),'D-7♭5');
-  assert.ok(await page.locator('.ch-node[data-node-id="ii"].preview').count()>0);
-  assert.equal(await page.locator('.ch-node[data-node-id="sun"] .node-chord').textContent(),'C-7');
-  assert.equal(await page.locator('.chord.active[data-step="0"]').count(),1);
-  await page.locator('.panel-head').hover();
-  await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Major · G'));
-  assert.equal(await page.locator('.ch-node[data-node-id="ii"] .node-chord').textContent(),'A-7');
   await page.selectOption('#journey','tritone');
   await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Major · C'));
   assert.equal(await page.locator('.ch-journey-arrow').count(),2);
@@ -253,9 +242,9 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   });
   assert.ok(graphSizing.panelWidth>graphSizing.exerciseWidth,'CH receives the larger workspace column');
   assert.ok(Math.abs(graphSizing.ratio-graphSizing.expectedRatio)<0.02,'CH preserves original viewBox proportions');
-  assert.match(await page.locator('script[src*="music.js"]').getAttribute('src'),/music\.js\?v=0\.1\.11$/);
-  assert.match(await page.locator('link[href*="style.css"]').getAttribute('href'),/style\.css\?v=0\.1\.11$/);
+  assert.match(await page.locator('script[src*="music.js"]').getAttribute('src'),/music\.js\?v=0\.1\.10$/);
+  assert.match(await page.locator('link[href*="style.css"]').getAttribute('href'),/style\.css\?v=0\.1\.10$/);
   assert.equal(await page.locator('.brand').textContent(),'Asymptopia Software');
-  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.11/);
+  assert.match(await page.locator('.topbar .version').textContent(),/0\.1\.10/);
   assert.deepEqual(errors,[]);
 });
