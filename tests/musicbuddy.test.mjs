@@ -23,6 +23,35 @@ test('Music Buddy journeys and transpositions remain valid in all twelve keys', 
   }
 });
 
+test('journey descriptions transpose named chords and tonal centers in all keys',()=>{
+  const descriptionApi=new Function(source.replace(/^import .*\n/m,'').replace(/\binit\(\);\s*$/,'')+
+    '\nreturn {state,JOURNEYS,phraseDescription};')();
+  const {state,JOURNEYS,phraseDescription}=descriptionApi;
+  const keys=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+  for(const [name,journey] of Object.entries(JOURNEYS)){
+    state.journey=name;
+    state.key=journey.base;
+    for(const phrase of journey.phrases)assert.equal(phraseDescription(phrase[2]),phrase[2]);
+    for(const key of keys){
+      state.key=key;
+      for(const phrase of journey.phrases){
+        const text=phraseDescription(phrase[2]);
+        assert.ok(text.length>0,name+' '+key);
+        assert.ok(!/[♭♯][b#]/.test(text),name+' '+key);
+      }
+    }
+  }
+  state.journey='minor';state.key='Eb';
+  assert.equal(phraseDescription(JOURNEYS.minor.phrases[0][2]),
+    'Move from E♭ minor toward its relative major, G♭.');
+  assert.equal(phraseDescription(JOURNEYS.minor.phrases[1][2]),
+    'Half-diminished iiø7–V7–i in E♭ minor.');
+  assert.equal(phraseDescription(JOURNEYS.minor.phrases[2][2]),
+    'E♭7 points to A♭ minor, then returns toward G♭.');
+  assert.equal(phraseDescription(JOURNEYS.minor.phrases[3][2]),
+    'Listen for the leading tone resolving into E♭ minor.');
+});
+
 test('Chord identity is independent of inversion', () => {
   api.state.journey='standards'; api.state.key='Bb';api.state.index=0;
   assert.equal(api.identify([58,62,65,69]), 'B♭M7');
