@@ -201,6 +201,19 @@ test('Music Buddy reference layout and shared key selection work in a browser', 
   assert.deepEqual(await page.locator('.phrase-label').allTextContents(),
     ['G major','F major','E♭ major','D♭ major','C minor','B♭ major']);
   assert.match(await page.locator('#ch-context').textContent(),/Major · G/);
+  await page.selectOption('#journey','minor');
+  await page.locator('#key-trigger').click();
+  await page.locator('#key-menu .key-option[data-key="Eb"]').click();
+  await page.locator('#descriptions').click();
+  const minorDescriptions=await page.locator('.phrase .explanation').allTextContents();
+  assert.match(minorDescriptions[0],/E♭ minor.*G♭/);
+  assert.match(minorDescriptions[1],/E♭ minor/);
+  assert.match(minorDescriptions[2],/E♭7.*A♭ minor.*G♭/);
+  assert.match(minorDescriptions[3],/E♭ minor/);
+  await page.locator('#descriptions').click();
+  await page.selectOption('#journey','chromatic');
+  await page.locator('#key-trigger').click();
+  await page.locator('#key-menu .key-option[data-key="G"]').click();
   await page.selectOption('#journey','tritone');
   await page.waitForFunction(()=>document.querySelector('#ch-context').textContent.includes('Major · C'));
   assert.equal(await page.locator('.ch-journey-arrow').count(),2);
