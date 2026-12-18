@@ -175,6 +175,17 @@ function numeralRows() {
   };
   return originals[j].split(" ");
 }
+// Descriptions are authored in each journey's base key. Transpose only
+// standalone pitch names/chord roots, leaving prose and Roman numerals intact.
+function phraseDescription(description){
+  const j=JOURNEYS[state.journey];
+  if(state.key===j.base)return description;
+  const shift=PC[state.key]-PC[j.base];
+  const names=SHARP_KEYS.has(state.key)?SHARPS:FLATS;
+  return description.replace(/(^|[^A-Za-z])([A-G](?:[b#♭♯])?)(?=(?:m7|M7|7)?(?:[^A-Za-z]|$))/g,
+    (match,prefix,root)=>prefix+names[(PC[root.replace("♭","b").replace("♯","#")]+shift+24)%12]
+      .replace("b","♭").replace("#","♯"));
+}
 function render() {
   const j=JOURNEYS[state.journey], chords=sequence(),nums=numeralRows();
   const host=$("phrases");host.replaceChildren();
@@ -205,7 +216,7 @@ function render() {
       cell.addEventListener("blur",()=>clearPreview(i));
       cells.append(cell);
     }
-    const info=document.createElement("div");info.className="explanation";info.textContent=description;info.hidden=!state.descriptions;left.append(info,cells);box.append(left);host.append(box);
+    const info=document.createElement("div");info.className="explanation";info.textContent=phraseDescription(description);info.hidden=!state.descriptions;left.append(info,cells);box.append(left);host.append(box);
     start+=count;
   }
   const expected=chords[state.index],guess=[...state.held].sort((a,b)=>a-b);
