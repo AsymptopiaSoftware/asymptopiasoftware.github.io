@@ -2,6 +2,11 @@
 
 Newest first. Earlier command-line milestones are reconstructed from our development discussions; they are not a verified release-tag history.
 
+## 2026-12-18 — Web 0.1.11: transpose journey descriptions
+- Transpose literal pitch and chord references in phrase descriptions when the selected key differs from a journey's base key.
+- In the Minor journey, E♭ minor now describes E♭ minor, G♭ relative major, and A♭ minor rather than the fixed F-minor source text.
+- Preserve journey chords, graph, MIDI handling, arrow behavior, and original descriptions in their base keys.
+
 ## 2026-12-03 — Web 0.1.10: ensure updated Chromatic labels load
 - Add versioned URLs to Music Buddy's JavaScript and stylesheet so a cached prior build cannot run alongside new HTML after a release.
 - Preserve the 0.1.9 Chromatic heading transposition and all musical behavior unchanged.
